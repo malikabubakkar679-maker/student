@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #08142B;
+  --color-navy-900: #0F274A;
+  --color-navy-800: #183B70;
+  --color-navy-700: #1E4D91;
+  --color-navy-100: #DCE7F7;
+  --color-navy-50: #EFF5FF;
+
+  --color-emerald-brand: #1D4ED8;
+  --color-emerald-brand-hover: #1E40AF;
+  --color-emerald-brand-soft: #DBEAFE;
+
+  --color-canvas: #F4F7FC;
+  --color-surface: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #2563EB;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(29, 78, 216, 0.22);
+    border-radius: 999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(96, 165, 250, 0.25);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}

@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "User Account",
+      "description": "Authenticated user identity and role metadata (teacher/admin vs student).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "profileCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "displayName", "role", "profileCompleted"]
+    },
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Detailed academic profile for a student registered in SMIT Edu.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "course": { "type": "string", "maxLength": 120 },
+        "batchName": { "type": "string", "maxLength": 80 },
+        "batchNumber": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 250 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "avatarUrl": { "type": "string", "maxLength": 250000 },
+        "status": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "profileCompleted": { "type": "boolean" },
+        "enrolledAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "fullName", "email", "course", "batchName", "status"]
+    },
+    "Batch": {
+      "title": "Academic Batch",
+      "description": "A cohort/class batch inside a SMIT course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "course": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "term": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "archived"] }
+      },
+      "required": ["id", "name", "code", "course", "status"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Course project or assignment published to batches or specific students.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "projectName": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "instructions": { "type": "string", "maxLength": 4000 },
+        "course": { "type": "string", "maxLength": 120 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 100 },
+        "projectType": { "type": "string", "maxLength": 80 },
+        "startAt": { "type": "string", "maxLength": 64 },
+        "deadlineAt": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 60 },
+        "maxMarks": { "type": "number" },
+        "latePolicy": { "type": "string", "enum": ["allow_late", "reject_late"] },
+        "allowResubmission": { "type": "boolean" },
+        "requireGithub": { "type": "boolean" },
+        "requireLiveUrl": { "type": "boolean" },
+        "maxFileSizeMb": { "type": "number" },
+        "assignmentMode": { "type": "string", "enum": ["class", "form_proposal"] },
+        "sourceFormId": { "type": "string", "maxLength": 128 },
+        "sourceResponseId": { "type": "string", "maxLength": 128 },
+        "presentationAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "batchId", "startAt", "deadlineAt", "maxMarks", "latePolicy", "status"]
+    },
+    "Submission": {
+      "title": "Assignment Submission",
+      "description": "Student submission with project URLs, version history, evaluation, and feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "projectTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "projectDescription": { "type": "string", "maxLength": 2500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "comments": { "type": "string", "maxLength": 1000 },
+        "submittedAt": { "type": "string", "maxLength": 64 },
+        "isLate": { "type": "boolean" },
+        "version": { "type": "number" },
+        "evaluationStatus": { "type": "string", "enum": ["pending_review", "reviewed", "approved", "revision_requested"] },
+        "marks": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "checked": { "type": "boolean" },
+        "checkedAt": { "type": "string", "maxLength": 64 },
+        "checkedBy": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["id", "assignmentId", "studentId", "projectTitle", "submittedAt", "evaluationStatus", "version"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Institute notice published to batches or all students.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["general", "deadline", "event", "urgent"] },
+        "batchName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "archived"] },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "body", "category", "status", "authorName"]
+    },
+    "FormDefinition": {
+      "title": "Form Definition",
+      "description": "Google Forms-style builder form with questions, share link, and access rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "bannerUrl": { "type": "string", "maxLength": 350000 },
+        "linkedAssignmentId": { "type": "string", "maxLength": 128 },
+        "isProjectProposalForm": { "type": "boolean" },
+        "restrictToAssigned": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "batchName": { "type": "string", "maxLength": 100 },
+        "allowMultipleResponses": { "type": "boolean" },
+        "opensAt": { "type": "string", "maxLength": 64 },
+        "closesAt": { "type": "string", "maxLength": 64 },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "status", "createdAt"]
+    },
+    "FormResponse": {
+      "title": "Form Response",
+      "description": "Submitted response for a published form.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "formId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "respondentUid": { "type": "string", "maxLength": 128 },
+        "respondentName": { "type": "string", "maxLength": 120 },
+        "respondentEmail": { "type": "string", "maxLength": 180 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "answers": { "type": "object" },
+        "submittedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "formId", "respondentName", "submittedAt"]
+    },
+    "CampusSession": {
+      "title": "Campus Session",
+      "description": "Scheduled class, workshop, or live presentation session with linked resources.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "type": { "type": "string", "enum": ["lecture", "workshop", "presentation", "office_hours"] },
+        "batchName": { "type": "string", "maxLength": 100 },
+        "startAt": { "type": "string", "maxLength": 64 },
+        "endAt": { "type": "string", "maxLength": 64 },
+        "meetingUrl": { "type": "string", "maxLength": 500 },
+        "presenterStudentId": { "type": "string", "maxLength": 128 },
+        "presenterStudentName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["scheduled", "waiting", "live", "completed"] },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "type", "batchName", "startAt", "endAt", "status"]
+    },
+    "NotificationItem": {
+      "title": "Notification",
+      "description": "In-app real-time notification item for teachers and students.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["assignment", "submission", "deadline", "announcement", "grade", "revision", "form", "session"] },
+        "recipientRole": { "type": "string", "enum": ["all", "teacher", "student"] },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "message", "type", "recipientRole", "read", "createdAt"]
+    },
+    "StaffAdmin": {
+      "title": "Staff Administrator",
+      "description": "Authorized instructor or administrator sharing full SMIT Edu class management access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "staffRole": { "type": "string", "enum": ["admin", "co_instructor", "assistant"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "isOwner": { "type": "boolean" },
+        "addedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "fullName", "email", "staffRole", "title", "status", "createdAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "Workspace Settings",
+      "description": "Campus-wide configuration such as timezone, academic term, and default submission policies.",
+      "type": "object",
+      "properties": {
+        "campusName": { "type": "string", "maxLength": 120 },
+        "academicTerm": { "type": "string", "maxLength": 60 },
+        "timezone": { "type": "string", "maxLength": 60 },
+        "defaultLatePolicy": { "type": "string", "enum": ["allow_late", "reject_late"] },
+        "defaultMaxFileMb": { "type": "number" },
+        "autoNotifyStudents": { "type": "boolean" },
+        "defaultAllowResubmission": { "type": "boolean" },
+        "portalNotice": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["campusName", "academicTerm", "timezone"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserAccount" },
+      "description": "Private user account records storing role and onboarding status."
+    },
+    "/staff_admins/{staffId}": {
+      "schema": { "$ref": "StaffAdmin" },
+      "description": "Authorized admin and instructor staff sharing the same SMIT Edu class workspace."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "StudentProfile" },
+      "description": "Enrolled SMIT student records managed by teachers and viewed/edited by owner."
+    },
+    "/batches/{batchId}": {
+      "schema": { "$ref": "Batch" },
+      "description": "Academic cohorts and classes."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "Assignment" },
+      "description": "Assignment definitions and lifecycle metadata."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "Submission" },
+      "description": "Student project submissions, versions, evaluations, and teacher feedback."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "Announcement" },
+      "description": "Campus announcements and publishing history."
+    },
+    "/forms/{formId}": {
+      "schema": { "$ref": "FormDefinition" },
+      "description": "Google Forms-style forms with question schemas."
+    },
+    "/form_responses/{responseId}": {
+      "schema": { "$ref": "FormResponse" },
+      "description": "Submitted form answers tied to a form definition."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "CampusSession" },
+      "description": "Scheduled classes, resource sessions, and live presentation invites."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "NotificationItem" },
+      "description": "Real-time campus notification feed."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "WorkspaceSettings" },
+      "description": "Global SMIT Edu academic configuration."
+    }
+  }
+}

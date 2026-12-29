@@ -1,0 +1,6 @@
+{
+  "name": "SMIT Edu",
+  "description": "Smart Learning. Better Projects. Connected Campus. Complete institute assignment, project submission, forms, and session management portal for Saylani Mass IT Training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
